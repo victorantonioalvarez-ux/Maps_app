@@ -39,9 +39,9 @@ class _HomeScreenBody extends StatelessWidget {
     final currentIndex = uiProvider.selectMenuOpt;
 
     // Creacion temp de la BBDD
-    DbProvider.db.database;
+    DBProvider.db.database;
     ScanModel nouScan = ScanModel(valor:  "https://paucasesnovescifp.cat");
-    DbProvider.db.insertScan(nouScan);
+    DBProvider.db.insertScan(nouScan);
 
 
 

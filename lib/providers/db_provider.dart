@@ -6,13 +6,13 @@ import 'package:sqflite/sqflite.dart';
 
 import 'package:path/path.dart';
 
-class DbProvider {
+class DBProvider {
 
   static Database? _database;
 
-  static final DbProvider db = DbProvider._();
+  static final DBProvider db = DBProvider._();
 
-  DbProvider._();
+  DBProvider._();
 
   Future<Database> get database async {
   if (_database != null) return _database!;
@@ -85,7 +85,7 @@ class DbProvider {
     }
 
     // Hecho por mi
-    Future<List<ScanModel>> getScanByTipus(String tipus) async{
+    Future<List<ScanModel>> getScansByTipus(String tipus) async{
       final db = await database;
       
       final res = await db.query('Scans', where: 'tipus = ?', whereArgs: [tipus]);
