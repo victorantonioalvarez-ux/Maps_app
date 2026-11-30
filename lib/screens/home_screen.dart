@@ -19,7 +19,11 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: Icon(Icons.delete_forever),
-            onPressed: () {},
+            onPressed: () {
+              Provider.of<ScanListProvider>(context, listen: false)
+              .esborraTots(); // Siempre ponerlo en false si esta dentro de un widget, fuera debe ser en true
+
+            },
           )
         ],
       ),
@@ -43,7 +47,7 @@ class _HomeScreenBody extends StatelessWidget {
     // Creacion temp de la BBDD
     //DBProvider.db.database;
 
-    final scanListProvider = Provider.of<ScanListProvider>(context);
+    final scanListProvider = Provider.of<ScanListProvider>(context, listen: false);
 
     switch (currentIndex) {
       case 0:

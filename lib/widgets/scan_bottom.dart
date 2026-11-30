@@ -19,10 +19,13 @@ class ScanButton extends StatelessWidget {
         //ScanModel nouScan = ScanModel(valor: "https://paucasesnovescifp.cat");
         //DBProvider.db.insertScan(nouScan);
 
-        String barcodeScanRes = "httpd:wef";
+        String barcodeScanRes = "geo:wef";
         final scanListProvider =
             Provider.of<ScanListProvider>(context, listen: false);
         scanListProvider.nouScan(barcodeScanRes);
+
+        String barcodeScanRes1 = "httpd:\\wef";
+        scanListProvider.nouScan(barcodeScanRes1);
       },
     );
   }

@@ -21,7 +21,7 @@ class ScanListProvider extends ChangeNotifier {
   carregarScans() async {
     final scans = await DBProvider.db.getAllScans();
 
-    this.scans = [...scans]; //preguntar al profe que es esto!!!!!!!
+    this.scans = [...scans]; //Añadir un nuevo elemento a esa lista || Igual pregunta al profe
 
     notifyListeners();
   }
