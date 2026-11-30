@@ -9,7 +9,8 @@ class CustomNavigationBar extends StatelessWidget {
     final currentIndex = uiProvider.selectMenuOpt;
 
     return BottomNavigationBar(
-      onTap: (int i) => uiProvider.selectMenuOpt - i,
+      onTap: (int i) => uiProvider.selectMenuOpt = i,
+      elevation: 0,
         currentIndex: currentIndex,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(

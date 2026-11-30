@@ -5,7 +5,8 @@ import 'package:qr_scan/screens/home_screen.dart';
 import 'package:qr_scan/screens/mapa_screen.dart';
 
 void main() => runApp(MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => UIProvider())],
+      providers: [ChangeNotifierProvider(create: (_) => UIProvider()),
+      ],
       child: MyApp(),
     ));
 
