@@ -16,17 +16,27 @@ class _MapaScreenState extends State<MapaScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final CameraPosition _puntoInicial = CameraPosition(
-      target: LatLng(40.416775, -3.703790), 
-      zoom: 15
-      );
-
     final ScanModel scan =
         ModalRoute.of(context)!.settings.arguments as ScanModel;
+
+    final CameraPosition _puntoInicial = CameraPosition(
+      target: scan.getLatLng(), 
+      zoom: 17,
+      tilt: 50
+      );
+
+      Set<Marker> markers = new Set<Marker>();
+      markers.add(new Marker(
+        markerId: MarkerId('id1'),
+        position: scan.getLatLng(),
+      ));
         
     return Scaffold(
       body: GoogleMap(
-        mapType: MapType.hybrid,
+        myLocationEnabled: true,
+        myLocationButtonEnabled: false,
+        mapType: MapType.normal,
+        markers: markers,
         initialCameraPosition: _puntoInicial,
         onMapCreated: (GoogleMapController controller) {
           _controller.complete(controller);

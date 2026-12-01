@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:qr_scan/models/scan_model.dart';
 //import 'package:qr_scan/providers/db_provider.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:qr_scan/utils/utils.dart';
 
 class ScanButton extends StatelessWidget {
   const ScanButton({Key? key}) : super(key: key);
@@ -15,7 +15,7 @@ class ScanButton extends StatelessWidget {
       child: Icon(
         Icons.filter_center_focus,
       ),
-      onPressed: () {
+      onPressed: () async {
         print('Botó polsat!');
         //ScanModel nouScan = ScanModel(valor: "https://paucasesnovescifp.cat");
         //DBProvider.db.insertScan(nouScan);
@@ -24,9 +24,11 @@ class ScanButton extends StatelessWidget {
         //String barcodeScanRes = "https://paucasesnovescifp.cat/";
         final scanListProvider =
             Provider.of<ScanListProvider>(context, listen: false);
-        ScanModel(valor: barcodeScanRes);
-        scanListProvider.nouScan(barcodeScanRes);
-        launchUrl(Uri.parse(barcodeScanRes));
+
+        final scan = await scanListProvider.nouScan(barcodeScanRes);
+
+        if (!context.mounted) return;
+        utilsLaunchUrl(context, scan);
       },
     );
   }
