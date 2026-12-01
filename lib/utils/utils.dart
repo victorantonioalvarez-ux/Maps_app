@@ -3,9 +3,9 @@ import 'package:qr_scan/models/scan_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 Future<void> _launchUrl(BuildContext context, ScanModel scan) async {
-  final url = scan.valor;
+  final url = Uri.parse(scan.valor);
   if (scan.tipus == 'http') {
-    if (!await launch(url)) {
+    if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }
   }else{
